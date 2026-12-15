@@ -1,14 +1,6 @@
 🏥 Hospital Management System — MySQL Project
-A Complete Database Project for Hospitals: Patients, Doctors, Appointments, Medical Records & Billing — Built in Pure MySQL
 
-University: GTU | Course: B.Tech Computer Engineering
-Subject: Database Management System (DBMS)
-Project Type: PBL / Lab Project
-Database: MySQL 8.0
-Tool: VS Code + Database Client / MySQL Workbench
-Author: Yasvi Savaliya
-Version: 2.0 — Pure Code, No Connection Code
-Status: ✅ Tested | ✅ Error-Free | ✅ Viva Ready
+
 
 📑 Table of Contents
 About This Project
@@ -28,7 +20,6 @@ Advanced Concepts Used
 How to Test That Everything Works
 Common Errors & How I Fixed Them
 Future Improvements
-Viva Questions & Answers — Top 30
 Conclusion
 1. About This Project
 In every hospital, hundreds of patients come daily. The receptionist writes names in a register. Doctors forget who came yesterday. Bills are calculated on paper. Medical history is lost when a patient loses a paper file.
@@ -445,97 +436,6 @@ Views: A ready-made view Patient_Full_History for receptionist
 Frontend: HTML + Python / PHP page to show this data nicely
 Charts: Monthly revenue chart, doctor workload chart
 SMS Reminder: Remind patient one day before appointment
-18. Viva Questions & Answers — Top 30
-Q1. What is DBMS?
-A software that stores, manages and retrieves data in an organized way. Example: MySQL.
-
-Q2. What is Primary Key?
-A column that uniquely identifies each row. No duplicates, no NULL. Example: patient_id.
-
-Q3. What is Foreign Key?
-A column that refers to the Primary Key of another table. It keeps tables linked and prevents wrong data.
-
-Q4. What is the difference between WHERE and HAVING?
-WHERE filters rows before grouping. HAVING filters groups after grouping. HAVING is used with GROUP BY.
-
-Q5. What is JOIN?
-Combining rows from two or more tables based on a related column.
-
-Q6. Difference between INNER JOIN and LEFT JOIN?
-INNER shows only matching rows. LEFT shows all rows from left table, even if no match on right.
-
-Q7. Does MySQL support FULL OUTER JOIN?
-No. We use LEFT JOIN UNION RIGHT JOIN.
-
-Q8. What is Subquery?
-A query inside another query. Inner query runs first, outer query uses its result.
-
-Q9. What is Window Function?
-A function that calculates rank / running total without collapsing rows, using OVER().
-
-Q10. Difference between RANK() and DENSE_RANK()?
-If two people tie for Rank 1, RANK() gives next rank as 3 (1,1,3). DENSE_RANK() gives next as 2 (1,1,2).
-
-Q11. What is CASE?
-If-Else in SQL. Example: If experience > 15 then Senior else Junior.
-
-Q12. What is GROUP BY?
-Groups rows with same value together, so we can use COUNT, SUM, AVG on each group.
-
-Q13. What is the use of Doctor_Department table?
-To handle Many-to-Many: one doctor in many departments, one department with many doctors.
-
-Q14. What is ON DELETE CASCADE?
-If a patient is deleted, all their appointments, records and bills are also deleted automatically.
-
-Q15. What is ON DELETE SET NULL?
-If an appointment is deleted, the bill’s appointment_id becomes NULL, but the bill itself stays for account history.
-
-Q16. What is DATEDIFF?
-Difference between two dates in days. Used here for hospital stay duration.
-
-Q17. What is COALESCE?
-Returns first non-NULL value. Used to show “Not Available” when phone is missing.
-
-Q18. What is NULLIF?
-If two values are equal, returns NULL. Used with COALESCE to treat empty string as missing.
-
-Q19. What is AUTO_INCREMENT?
-MySQL automatically gives 1, 2, 3... for PK. You don’t need to type ID manually.
-
-Q20. What is DECIMAL(10,2)?
-Number with 10 total digits, 2 after decimal. Used for money: 1200.00.
-
-Q21. Why did you use UNION?
-To combine LEFT JOIN + RIGHT JOIN results and simulate FULL OUTER JOIN.
-
-Q22. What is the difference between COUNT(*) and COUNT(column)?
-COUNT(*) counts all rows including NULL. COUNT(column) counts only non-NULL values in that column.
-
-Q23. What is a View?
-A saved query that looks like a table. (Future improvement in this project.)
-
-Q24. What is a Trigger?
-Code that runs automatically when INSERT / UPDATE / DELETE happens.
-
-Q25. What is Normalization?
-Organizing tables to reduce duplicate data. This project is in 3NF — no repeated data.
-
-Q26. How do you find patients who never booked an appointment?
-SELECT * FROM Patients WHERE patient_id NOT IN (SELECT patient_id FROM Appointments);
-
-Q27. How do you find the patient who spent the most?
-Subquery: find max spender ID from Billing, then find name from Patients.
-
-Q28. How do you find cumulative revenue?
-Subquery for monthly revenue + Window Function SUM() OVER (ORDER BY month).
-
-Q29. Why did you not store Risk Level in the table?
-Because it changes when new records are added. It is better to calculate it live with CASE.
-
-Q30. What is the hardest part of this project?
-Fixing MySQL-specific errors — FULL OUTER JOIN and SUM(SUM()) — and designing the Many-to-Many Doctor-Department relationship correctly.
-
 19. Conclusion
 This project proves that a hospital does not need expensive software to manage patients. With just MySQL, 7 well-designed tables, and smart queries, we can:
 
