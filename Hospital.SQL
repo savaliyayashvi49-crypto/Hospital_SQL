@@ -1,5 +1,3 @@
-
-
 USE hospital_management_system;
 
 
@@ -73,6 +71,7 @@ CREATE TABLE IF NOT EXISTS Billing (
 );
 
 -- 2. SAMPLE DATA
+DELETE FROM Departments;
 INSERT INTO Departments (department_name) VALUES ('Cardiology'),('Neurology'),('Dermatology'),('Orthopedics'),('Pediatrics');
 INSERT INTO Doctors (name, specialization, phone_number, email, available_days, consultation_fee, experience_years) VALUES
 ('Dr. Amit Shah','Cardiology','9876500001','amit@hospital.com','Mon,Wed,Fri',1200,18),
@@ -80,7 +79,7 @@ INSERT INTO Doctors (name, specialization, phone_number, email, available_days, 
 ('Dr. Ravi Mehta','Dermatology','9876500003','ravi@hospital.com','Mon,Tue,Wed',800,4),
 ('Dr. Sneha Desai','Cardiology','9876500004','sneha@hospital.com','Thu,Fri,Sat',1100,16),
 ('Dr. Karan Singh','Orthopedics','9876500005','karan@hospital.com','Mon,Thu',900,7);
-INSERT INTO Doctor_Department (doctor_id, department_id) VALUES (1,1),(2,2),(3,3),(4,1),(5,4);
+DELETE FROM Doctor_Department;
 INSERT INTO Patients (name, dob, gender, phone_number, email, address, registration_date) VALUES
 ('Yasvi Savaliya','2005-05-10','Female','9974978095','yasvi@gmail.com','Katargam, Surat','2025-01-12'),
 ('Rahul Verma','1998-03-15','Male','9876500011','rahul@gmail.com','Adajan, Surat','2025-06-20'),
@@ -158,3 +157,4 @@ SELECT appointment_date, daily_count, SUM(daily_count) OVER (ORDER BY appointmen
 
 SELECT p.patient_id, p.name, COUNT(m.record_id) AS record_count, CASE WHEN COUNT(m.record_id) > 5 THEN 'High' WHEN COUNT(m.record_id) BETWEEN 3 AND 5 THEN 'Medium' ELSE 'Low' END AS Patient_Risk_Level FROM Patients p LEFT JOIN Medical_Records m ON p.patient_id = m.patient_id GROUP BY p.patient_id, p.name;
 SELECT name, experience_years, CASE WHEN experience_years > 15 THEN 'Senior' W
+
